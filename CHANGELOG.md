@@ -4,6 +4,16 @@ Release notes for Miranj's Craft Boilerplate starter project.
 
 ## Unreleased 3.next
 
+### Security
+
+- Two-step verification is now mandatory for all user accounts (on production).
+- Accounts are now locked for 15 minutes after 3 failed login attempts within an hour.
+- Login and password reset responses no longer reveal whether an account exists (in all environments).
+- User sessions now expire after 3 hours of inactivity (2 weeks with “Keep me signed in”), down from 1 month (except in dev).
+- User sessions are now tied to the browser they were started in (except in dev).
+- User login IP addresses are now recorded.
+- Visitor IP addresses on production are now taken from the server instead of spoofable request headers.
+
 ### Front-end
 
 - Smooth scrolling and page view transitions are now disabled for visitors who prefer reduced motion.

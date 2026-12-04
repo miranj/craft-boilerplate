@@ -22,9 +22,17 @@ return [
         // user sessions
         'phpSessionName' => App::env('CRAFT_APP_ID') . 'CraftSessionId',
         'csrfTokenName' => App::env('CRAFT_APP_ID') . '_CSRF',
-        'requireMatchingUserAgentForSession' => false,
-        'rememberedUserSessionDuration' => 'P1M',
-        'userSessionDuration' => 'P1M',
+        'rememberedUserSessionDuration' => 'P2W', // with "Keep me signed in"
+        'userSessionDuration' => 'PT3H', // inactivity timeout
+        'requireMatchingUserAgentForSession' => true,
+        'elevatedSessionDuration' => 'PT5M', // re-auth window for sensitive CP actions
+
+        // login hardening (brute-force protection)
+        'maxInvalidLogins' => 3, // lock account after this many failed attempts…
+        'invalidLoginWindowDuration' => 'PT1H', // …within this window
+        'cooldownDuration' => 'PT15M', // how long a locked account stays locked
+        'preventUserEnumeration' => true, // don't reveal whether a username/email exists
+        'storeUserIps' => true, // record last login IP for auditing attempts
 
         // control panel
         'cpTrigger' => 'edit',
@@ -73,6 +81,10 @@ return [
         'devMode' => true,
         'cacheDuration' => 'P5M', // 5 minutes
         'enableTemplateCaching' => false,
+        'requireMatchingUserAgentForSession' => false,
+        'rememberedUserSessionDuration' => 'P1M',
+        'userSessionDuration' => 'P1M',
+        'disable2fa' => true,
         'allowAdminChanges' => true,
         'allowUpdates' => true,
         'maxBackups' => false,
@@ -81,6 +93,7 @@ return [
     // Staging environment
     'staging' => [
         'devMode' => false,
+        'disable2fa' => true,
         'disabledPlugins' => ['cp-field-inspect'],
     ],
 
@@ -89,7 +102,7 @@ return [
         'devMode' => false,
         'disallowRobots' => false,
         'disabledPlugins' => ['cp-field-inspect', 'environment-label'],
-        'preventUserEnumeration' => true,
         'runQueueAutomatically' => false,
+        'ipHeaders' => [], // ignore IP spoofing via headers (needs set_real_ip_from via CF)
     ],
 ];
