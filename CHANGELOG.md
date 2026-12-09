@@ -28,6 +28,7 @@ Release notes for Miranj's Craft Boilerplate starter project.
 ### System
 
 - Expanded AGENTS.md with guidance for writing Twig templates, testing URLs, and seeding content on multi-site projects.
+- Fixed a bug where non-executable files (stylesheets, scripts, and server configs) were marked as executable.
 
 ## 3.8.0 - 2026-10-15
 
